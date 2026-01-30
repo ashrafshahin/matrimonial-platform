@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050505;
+  --foreground: #f5f5f5;
+  --gold: #d4af37;
+  --gold-light: #f9e29c;
+  --gold-dark: #b8860b;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-neutral-200 antialiased selection:bg-amber-500/30 selection:text-white;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+.font-serif {
+  font-family: var(--font-playfair), serif;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #b8860b 0%, #f9e29c 45%, #d4af37 55%, #b8860b 100%);
+  background-size: 200% 200%;
+}
+
+.gold-gradient-animate {
+  animation: gold-shine 6s linear infinite;
+}
+
+@keyframes gold-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #d4af37 0%, #f9e29c 50%, #b8860b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  @apply bg-neutral-900/40 backdrop-blur-3xl border border-white/5;
+}
+
+.gold-border-glow {
+  @apply border border-amber-500/20 shadow-[0_0_40px_rgba(212,175,55,0.08)];
+}
+
+.form-input {
+  @apply bg-neutral-900/60 border border-neutral-800/60 rounded-2xl py-4 px-6 w-full outline-none transition-all duration-500 focus:border-amber-500/40 focus:bg-black/80 text-sm;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-amber-900/20 rounded-full hover:bg-amber-700/40 transition-colors;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Shadi Gold - Premium Matrimonial Platform",
+  "description": "A high-end, scalable matrimonial service featuring a dark professional aesthetic with golden textures, supporting multiple user roles and subscription tiers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
